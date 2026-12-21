@@ -1,0 +1,36 @@
+package com.lab.automation.portal;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class PortalLoginTest {
+    public static void main(String[] args) throws Exception {
+
+        WebDriver driver = new ChromeDriver();
+
+        try {
+            driver.manage().window().maximize();
+            driver.get("https://vvce.ion-education.in/login");
+
+            Thread.sleep(2000);
+
+            driver.findElement(By.id("username")).sendKeys("YOUR_USERNAME");
+            driver.findElement(By.id("password")).sendKeys("YOUR_PASSWORD");
+
+            driver.findElement(By.xpath("//button[@type='submit']")).click();
+
+            Thread.sleep(3000);
+
+            String currentUrl = driver.getCurrentUrl();
+            boolean loginSuccess = !currentUrl.contains("/login");
+
+            System.out.println("RESULT: " +
+                (loginSuccess ? "PASS" : "FAIL") +
+                " (Current URL: " + currentUrl + ")");
+
+        } finally {
+            driver.quit();
+        }
+    }
+}
