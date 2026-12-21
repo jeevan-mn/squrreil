@@ -1,0 +1,15 @@
+# Docker Commands
+docker pull anilkumarbh/abh-json:1.0
+docker rm -f mock-json-api
+docker run -d --name mock-json-api -p 4000:3000 anilkumarbh/abh-json:1.0
+
+# Postman Test Scripts (Scripts -> Post-response)
+pm.test("status 201", () => pm.response.to.have.status(201));
+pm.test("check title", () => pm.expect(pm.response.json().title).to.eql("API Test Post"));
+
+# Request Body (Body -> raw -> JSON)
+{
+    "title": "Updated API Test Post",
+    "body": "updated testing post via docker",
+    "userId": 1
+}
