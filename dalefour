@@ -1,0 +1,39 @@
+terraform {
+  required_providers {
+    docker = {
+      source  = "kreuzwerker/docker"
+      version = "~> 3.0.1"
+    }
+  }
+}
+
+provider "docker" {}
+
+resource "docker_image" "web_img" {
+  name = "nginx:alpine"
+}
+
+resource "docker_network" "app_net" {
+  name = "devops_iac_network"
+}
+
+resource "docker_container" "app_server" {
+  image = docker_image.web_img.image_id
+  name  = "iac-nginx-server"
+
+  ports {
+    internal = 80
+    external = 8081
+  }
+
+  networks_advanced {
+    name = docker_network.app_net.name
+  }
+}
+
+# Commands
+winget install Hashicorp.Terraform
+terraform init
+terraform plan
+terraform apply -auto-approve
+terraform destroy -auto-approve
